@@ -1,0 +1,18 @@
+# SigmaOS-brave — Agent Guidelines
+
+## Component Purpose
+Brave browser integration and launcher profile manager for managing profiles, privacy policies, and launch arguments.
+
+## Principles Applied
+- Single Responsibility
+- Error Handling
+- Memory Safety
+- Safe Concurrency
+
+## Do Not
+- Use unsafe code
+- Hardcode credentials
+- Skip error handling
+
+## Testing
+Run: cargo test
