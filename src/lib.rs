@@ -119,6 +119,11 @@ impl BraveLauncher {
             .ok_or_else(|| BraveError::ProfileNotFound(name.to_string()))
     }
 
+    /// Names of all managed profiles, in sorted order.
+    pub fn profile_names(&self) -> Vec<String> {
+        self.profiles.keys().cloned().collect()
+    }
+
     /// Builds CLI arguments for launching Brave with the specified profile.
     pub fn build_launch_args(
         &self,
