@@ -224,4 +224,102 @@ mod tests {
         assert!(json.contains("\"MetricsReportingEnabled\": false"));
         assert!(json.contains("\"HttpsOnlyMode\": \"force_enabled\""));
     }
+
+    #[test]
+    fn test_empty_profile_name_rejected() {
+        // Arrange
+        let mut launcher = BraveLauncher::new("/usr/bin/brave", "/tmp/brave");
+        let mut profile = BraveProfile::default_profile();
+        profile.name = "  ".to_string();
+
+        // Act
+        let result = launcher.add_profile(profile);
+
+        // Assert
+        assert_eq!(result, Err(BraveError::EmptyProfileName));
+    }
+
+    #[test]
+    fn test_invalid_flag_rejected() {
+        // Arrange
+        let mut launcher = BraveLauncher::new("/usr/bin/brave", "/tmp/brave");
+        let mut profile = BraveProfile::default_profile();
+        profile.extra_flags = vec!["-not-a-double-dash".to_string()];
+
+        // Act
+        let result = launcher.add_profile(profile);
+
+        // Assert
+        assert_eq!(result, Err(BraveError::InvalidFlag("-not-a-double-dash".to_string())));
+    }
+
+    #[test]
+    fn test_profile_not_found() {
+        // Arrange
+        let launcher = BraveLauncher::new("/usr/bin/brave", "/tmp/brave");
+
+        // Act
+        let result = launcher.get_profile("nonexistent");
+
+        // Assert
+        assert_eq!(result, Err(BraveError::ProfileNotFound("nonexistent".to_string())));
+    }
+
+    #[test]
+    fn test_profile_names() {
+        // Arrange
+        let mut launcher = BraveLauncher::new("/usr/bin/brave", "/tmp/brave");
+        let mut profile1 = BraveProfile::default_profile();
+        profile1.name = "Personal".to_string();
+        let mut profile2 = BraveProfile::default_profile();
+        profile2.name = "Work".to_string();
+        launcher.add_profile(profile1).unwrap();
+        launcher.add_profile(profile2).unwrap();
+
+        // Act
+        let names = launcher.profile_names();
+
+        // Assert
+        assert_eq!(names.len(), 2);
+        assert!(names.contains(&"Personal".to_string()));
+        assert!(names.contains(&"Work".to_string()));
+    }
+
+    #[test]
+    fn test_tor_profile_launch_args() {
+        // Arrange
+        let mut launcher = BraveLauncher::new("/usr/bin/brave", "/tmp/brave");
+        let mut profile = BraveProfile::default_profile();
+        profile.tor_enabled = true;
+        launcher.add_profile(profile).unwrap();
+
+        // Act
+        let args = launcher.build_launch_args("Default", None).unwrap();
+
+        // Assert
+        assert!(args.contains(&"--tor".to_string()));
+    }
+
+    #[test]
+    fn test_empty_url_ignored() {
+        // Arrange
+        let mut launcher = BraveLauncher::new("/usr/bin/brave", "/tmp/brave");
+        launcher.add_profile(BraveProfile::default_profile()).unwrap();
+
+        // Act
+        let args = launcher.build_launch_args("Default", Some("  ")).unwrap();
+
+        // Assert
+        assert!(!args.iter().any(|a| a.trim().is_empty()));
+    }
+
+    #[test]
+    fn test_shields_levels() {
+        // Arrange / Act
+        let standard = ShieldsLevel::Standard;
+        let aggressive = ShieldsLevel::Aggressive;
+
+        // Assert
+        assert_ne!(standard, aggressive);
+    }
 }
