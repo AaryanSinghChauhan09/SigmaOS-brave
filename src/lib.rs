@@ -205,7 +205,10 @@ mod tests {
         let result = launcher.add_profile(BraveProfile::default_profile());
 
         // Assert
-        assert_eq!(result, Err(BraveError::DuplicateProfile("Default".to_string())));
+        assert_eq!(
+            result,
+            Err(BraveError::DuplicateProfile("Default".to_string()))
+        );
     }
 
     #[test]
@@ -217,7 +220,9 @@ mod tests {
             .expect("add default");
 
         // Act
-        let json = launcher.render_policy_json("Default").expect("render policy");
+        let json = launcher
+            .render_policy_json("Default")
+            .expect("render policy");
 
         // Assert
         assert!(json.contains("\"BraveRewardsDisabled\": true"));
@@ -250,7 +255,10 @@ mod tests {
         let result = launcher.add_profile(profile);
 
         // Assert
-        assert_eq!(result, Err(BraveError::InvalidFlag("-not-a-double-dash".to_string())));
+        assert_eq!(
+            result,
+            Err(BraveError::InvalidFlag("-not-a-double-dash".to_string()))
+        );
     }
 
     #[test]
@@ -262,7 +270,10 @@ mod tests {
         let result = launcher.get_profile("nonexistent");
 
         // Assert
-        assert_eq!(result, Err(BraveError::ProfileNotFound("nonexistent".to_string())));
+        assert_eq!(
+            result,
+            Err(BraveError::ProfileNotFound("nonexistent".to_string()))
+        );
     }
 
     #[test]
@@ -304,7 +315,9 @@ mod tests {
     fn test_empty_url_ignored() {
         // Arrange
         let mut launcher = BraveLauncher::new("/usr/bin/brave", "/tmp/brave");
-        launcher.add_profile(BraveProfile::default_profile()).unwrap();
+        launcher
+            .add_profile(BraveProfile::default_profile())
+            .unwrap();
 
         // Act
         let args = launcher.build_launch_args("Default", Some("  ")).unwrap();

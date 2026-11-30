@@ -29,7 +29,9 @@ fn config_path() -> PathBuf {
     let base = env::var_os("XDG_CONFIG_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".config");
             p
         });
@@ -145,7 +147,9 @@ fn main() {
             }
             "policy" => {
                 let profile = args.get(1).map(String::as_str).unwrap_or("Default");
-                let json = launcher.render_policy_json(profile).map_err(|e| e.to_string())?;
+                let json = launcher
+                    .render_policy_json(profile)
+                    .map_err(|e| e.to_string())?;
                 println!("{json}");
             }
             "launch" => {
@@ -169,7 +173,10 @@ fn main() {
             "status" => {
                 match find_binary() {
                     Some(p) => println!("binary: {}", p.display()),
-                    None => println!("binary: not found (install: {})", BINARY_CANDIDATES.join(", ")),
+                    None => println!(
+                        "binary: not found (install: {})",
+                        BINARY_CANDIDATES.join(", ")
+                    ),
                 }
                 println!("profiles: {}", launcher.profile_names().len());
                 println!("config: {}", config_path().display());
