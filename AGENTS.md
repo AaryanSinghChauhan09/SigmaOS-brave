@@ -16,3 +16,7 @@ Brave browser integration and launcher profile manager for managing profiles, pr
 
 ## Testing
 Run: cargo test
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-brave-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
