@@ -1,6 +1,6 @@
 ---
 name: sigmaos-brave-maintenance
-description: Maintain SigmaOS-brave (system): Brave browser integration and launcher profile manager in Rust
+description: "Maintain SigmaOS-brave (system): Brave browser integration and launcher profile manager in Rust"
 ---
 
 # SigmaOS-brave Maintenance & Parity Skill
