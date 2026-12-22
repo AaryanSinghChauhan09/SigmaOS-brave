@@ -6,7 +6,7 @@ Brave browser integration and launcher profile manager in Rust
 
 SigmaOS-brave is a SigmaOS component. **Language:** rust · **Category:** browser
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-brave`
 
 **Depends on:** (none)
 
