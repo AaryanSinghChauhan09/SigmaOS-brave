@@ -5,6 +5,7 @@ edition = "2021"
 authors = ["SigmaOS Project"]
 description = "Brave browser integration and launcher profile manager in Rust"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-brave"
 readme = "README.md"
 
 [dependencies]
