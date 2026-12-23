@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-brave"
 description = "Brave browser integration and launcher profile manager in Rust"
-category = "browser"
+category = "Browser"
 license = "GPL-3.0-or-later"
 language = "rust"
 
